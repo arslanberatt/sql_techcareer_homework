@@ -62,11 +62,11 @@ SELECT * FROM books
 WHERE published_year >=2000 
 ORDER BY published_year DESC
 
---SELECT * FROM books
---WHERE added_at >= ;
-
 SELECT * FROM books
-ORDER BY price DESC LIMIT 5
+WHERE added_at >= DATEADD(DAY, -10, GETDATE())
+
+SELECT TOP 5 * FROM books
+ORDER BY price DESC 
 
 SELECT * FROM books
 WHERE stock BETWEEN 30 AND 60
